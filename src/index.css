@@ -52,3 +52,7 @@
     --text-label-section--line-height: 20px;
   }
 }
+
+html:has(#main-menu[open]) {
+  overflow: hidden;
+}

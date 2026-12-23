@@ -1,5 +1,5 @@
-import { useState } from 'react'
-import { Link, NavLink } from 'react-router'
+import { useEffect, useRef } from 'react'
+import { Link, NavLink, useLocation } from 'react-router'
 
 // All three links share these classes. The max-md line is the big phone menu text.
 const linkStyles = `
@@ -13,70 +13,93 @@ const linkStyles = `
 `
 
 // The phone and email links at the bottom of the phone menu.
-const contactLinkStyles = 'block w-fit pt-3 pb-2 underline-offset-4 hover:underline outline-offset-4 outline-crust focus-visible:outline-2'
+const contactLinkStyles =
+  'block w-fit pt-3 pb-2 underline-offset-4 hover:underline outline-offset-4 outline-crust focus-visible:outline-2'
 
 export default function Navbar() {
-  const [menuOpen, setMenuOpen] = useState(false)
+  const menu = useRef<HTMLDialogElement>(null)
+  const location = useLocation()
 
   function closeMenu() {
-    setMenuOpen(false)
+    menu.current?.close()
   }
 
-  return (
-    <header
-      onKeyDown={(event) => event.key === 'Escape' && closeMenu()}
-      className={`flex flex-wrap items-center justify-between gap-2 bg-ink py-2 pr-3 pl-6 text-crust md:h-18 md:px-10 lg:h-20 lg:px-20 ${
-        // On phones, the open menu fills the screen.
-        menuOpen ? 'max-md:fixed max-md:inset-0 max-md:z-10 max-md:content-start max-md:overflow-y-auto' : ''
-      }`}
-    >
-      <Link
-        to="/"
-        onClick={closeMenu}
-        className="font-display text-wordmark-nav font-bold max-md:py-[7px] outline-offset-4 outline-crust focus-visible:outline-2"
-      >
-        Sunday Loaf
-      </Link>
+  useEffect(closeMenu, [location])
+  useEffect(() => {
+    const desktop = window.matchMedia('(min-width: 48rem)')
+    desktop.addEventListener('change', closeMenu)
+    return () => desktop.removeEventListener('change', closeMenu)
+  }, [])
 
+  const logo = (
+    <Link
+      to="/"
+      onClick={closeMenu}
+      className="font-display text-wordmark-nav font-bold max-md:py-[7px] outline-offset-4 outline-crust focus-visible:outline-2"
+    >
+      Sunday Loaf
+    </Link>
+  )
+  const links = (
+    <nav aria-label="Main" className="max-md:py-12">
+      <ul className="flex flex-col gap-3.5 md:flex-row md:gap-9 md:pr-2 lg:gap-12">
+        <li>
+          <NavLink to="/" onClick={closeMenu} className={linkStyles}>
+            Home
+          </NavLink>
+        </li>
+        <li>
+          <NavLink to="/about" onClick={closeMenu} className={linkStyles}>
+            About
+          </NavLink>
+        </li>
+        <li>
+          <NavLink to="/contact" onClick={closeMenu} className={linkStyles}>
+            Contact Us
+          </NavLink>
+        </li>
+      </ul>
+    </nav>
+  )
+  const buttonStyles = 'cursor-pointer p-3 outline-offset-4 outline-crust focus-visible:outline-2'
+
+  return (
+    <header className="flex flex-wrap items-center justify-between gap-2 bg-ink py-2 pr-3 pl-6 text-crust md:h-18 md:px-10 lg:h-20 lg:px-20">
+      {logo}
+      <div className="hidden md:block">{links}</div>
       <button
         type="button"
-        aria-label={menuOpen ? 'Close menu' : 'Open menu'}
-        aria-expanded={menuOpen}
+        aria-label="Open menu"
+        aria-haspopup="dialog"
         aria-controls="main-menu"
-        onClick={() => setMenuOpen(!menuOpen)}
-        className="cursor-pointer p-3 outline-offset-4 outline-crust focus-visible:outline-2 md:hidden"
+        onClick={() => menu.current?.showModal()}
+        className={`${buttonStyles} md:hidden`}
       >
         <svg viewBox="0 0 24 24" className="size-6 stroke-current stroke-2" aria-hidden="true">
-          {/* An X when open, three lines when closed */}
-          <path d={menuOpen ? 'M3 3 21 21M21 3 3 21' : 'M0 5H24M0 12H24M0 19H24'} />
+          <path d="M0 5H24M0 12H24M0 19H24" />
         </svg>
       </button>
 
-      {/* On phones, this fills the space under the 72px top part of the open menu. */}
-      <div
+      <dialog
+        ref={menu}
         id="main-menu"
-        className={`flex-col max-md:min-h-[calc(100dvh-72px)] max-md:w-full md:block ${menuOpen ? 'flex' : 'hidden'}`}
+        aria-label="Main menu"
+        className="fixed inset-0 h-dvh max-h-none w-full max-w-none flex-col overflow-y-auto overscroll-contain bg-ink py-2 pr-3 pl-6 text-crust open:flex"
       >
-        <nav aria-label="Main" className="max-md:py-12">
-          <ul className="flex flex-col gap-3.5 md:flex-row md:gap-9 md:pr-2 lg:gap-12">
-            <li>
-              <NavLink to="/" onClick={closeMenu} className={linkStyles}>
-                Home
-              </NavLink>
-            </li>
-            <li>
-              <NavLink to="/about" onClick={closeMenu} className={linkStyles}>
-                About
-              </NavLink>
-            </li>
-            <li>
-              <NavLink to="/contact" onClick={closeMenu} className={linkStyles}>
-                Contact Us
-              </NavLink>
-            </li>
-          </ul>
-        </nav>
-
+        <div className="flex items-center justify-between">
+          {logo}
+          <button
+            type="button"
+            aria-label="Close menu"
+            className={buttonStyles}
+            onClick={closeMenu}
+          >
+            <svg viewBox="0 0 24 24" className="size-6 stroke-current stroke-2" aria-hidden="true">
+              <path d="M3 3 21 21M21 3 3 21" />
+            </svg>
+          </button>
+        </div>
+        {links}
         {/* Hours and Visit: phone menu only. mt-auto pushes it to the bottom. */}
         <div className="mt-auto mr-3 border-t border-rule-inverse-subtle pt-6 pb-8 md:hidden">
           <p className="text-label-section font-bold uppercase">Hours</p>
@@ -107,7 +130,7 @@ export default function Navbar() {
             </a>
           </address>
         </div>
-      </div>
+      </dialog>
     </header>
   )
 }

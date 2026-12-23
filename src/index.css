@@ -1,1 +1,54 @@
 @import 'tailwindcss';
+@import '@fontsource-variable/fraunces/full.css';
+@import '@fontsource-variable/dm-sans';
+
+@theme {
+  /* Fonts */
+  --font-display: 'Fraunces Variable', Georgia, serif; /* logo, headlines */
+  --font-display--font-variation-settings: 'SOFT' 0, 'WONK' 1; /* letter shapes from Figma */
+  --font-body: 'DM Sans Variable', Arial, sans-serif; /* everything else */
+  --default-font-family: var(--font-body); /* used unless a class says otherwise */
+
+  /* Colors */
+  --color-ink: #2d211e; /* text, borders, dark backgrounds */
+  --color-crust: #eeddc5; /* page background, text on dark */
+  --color-red: #843449; /* buttons, accents, errors */
+  --color-red-deep: #622438; /* button hover */
+  --color-umber: #65534b; /* quiet text */
+
+  /* Thin lines: on light, then on dark */
+  --color-rule: rgb(45 33 30 / 75%);
+  --color-rule-inverse: rgb(255 248 237 / 70%);
+  --color-rule-inverse-subtle: rgb(255 248 237 / 40%);
+
+  /* Navbar text: phone */
+  --text-wordmark-nav: 20px;
+  --text-wordmark-nav--line-height: 30px;
+  --text-wordmark-nav--letter-spacing: -0.01em;
+  --text-nav: 16px;
+  --text-nav--line-height: 22px;
+
+  /* Small labels, like HOURS: phone and tablet */
+  --text-label-section: 13px;
+  --text-label-section--line-height: 18px;
+  --text-label-section--letter-spacing: 0.1em;
+}
+
+/* Tablet */
+@media (width >= 48rem) {
+  :root {
+    --text-wordmark-nav: 22px;
+    --text-wordmark-nav--line-height: 28px;
+    --text-nav--line-height: 24px;
+  }
+}
+
+/* Desktop */
+@media (width >= 64rem) {
+  :root {
+    --text-wordmark-nav: 24px;
+    --text-wordmark-nav--line-height: 30px;
+    --text-nav--line-height: 26px;
+    --text-label-section--line-height: 20px;
+  }
+}

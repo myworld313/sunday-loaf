@@ -1,0 +1,1 @@
+revoke execute on function public.get_order_summary(text) from public, anon, authenticated;

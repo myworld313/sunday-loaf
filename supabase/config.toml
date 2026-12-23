@@ -1,0 +1,7 @@
+project_id = "sunday-loaf"
+
+# Visitors aren't signed in, and the publishable key isn't a JWT, so the
+# platform's JWT check would reject every real request. The function does its
+# own checks instead: allowed site, Cloudflare token, then the fields.
+[functions.send-inquiry]
+verify_jwt = false

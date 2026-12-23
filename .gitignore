@@ -33,6 +33,6 @@ dist-ssr
 .claude/settings.local.json
 
 # Supabase CLI local state (machine-specific, never committed)
-supabase/.temp/
-supabase/.branches/
+backend/supabase/.temp/
+backend/supabase/.branches/
 

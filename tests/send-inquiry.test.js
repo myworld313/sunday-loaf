@@ -34,6 +34,50 @@ function submit(body, site = origin) {
   )
 }
 
+it('allows an SDK POST preflight for allowed origins', async () => {
+  const requestedHeaders =
+    'authorization, x-client-info, apikey, content-type, x-retry-count, traceparent, tracestate, baggage, x-region'
+  const result = await handler(
+    new Request(origin, {
+      method: 'OPTIONS',
+      headers: {
+        Origin: origin,
+        'Access-Control-Request-Method': 'POST',
+        'Access-Control-Request-Headers': requestedHeaders,
+      },
+    }),
+  )
+
+  expect(result.status).toBe(204)
+  expect(result.headers.get('Access-Control-Allow-Origin')).toBe(origin)
+  expect(result.headers.get('Access-Control-Allow-Methods'))
+    .toContain('POST')
+  const allowedHeaders = new Set(
+    result.headers
+      .get('Access-Control-Allow-Headers')
+      .split(',')
+      .map((header) => header.trim().toLowerCase()),
+  )
+  for (const header of requestedHeaders.split(',').map((item) => item.trim())) {
+    expect(allowedHeaders).toContain(header)
+  }
+})
+
+it('does not allow OPTIONS preflight for other origins', async () => {
+  const result = await handler(
+    new Request(origin, {
+      method: 'OPTIONS',
+      headers: {
+        Origin: 'https://other.test',
+        'Access-Control-Request-Method': 'POST',
+      },
+    }),
+  )
+
+  expect(result.status).toBe(403)
+  expect(result.headers.get('Access-Control-Allow-Origin')).toBeNull()
+})
+
 it.each([
   [valid, 'https://other.test', 403],
   [{ ...valid, token: '' }, origin, 403],

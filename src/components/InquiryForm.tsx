@@ -4,6 +4,7 @@ import { inquiryAvailable, sendInquiry } from '../lib/sendInquiry'
 
 const inputStyle = 'mt-1 block w-full rounded border border-umber bg-white p-3'
 const unavailable = 'The form is unavailable. Please email hello@sundayloaf.com.'
+const LIMITS = { name: 80, message: 2000 }
 const messages: Record<string, string> = {
   invalid_fields: 'Please check the highlighted fields.',
   spam_check_failed: 'Please complete verification again.',
@@ -25,18 +26,43 @@ export default function InquiryForm() {
     setWidgetError(true)
   }
 
+  function edited(field: 'name' | 'email' | 'message', input: HTMLInputElement | HTMLTextAreaElement) {
+    setFields((current) => {
+      const next = { ...current }
+      delete next[field]
+      return next
+    })
+    setStatus('')
+
+    if (field === 'name' || field === 'message') {
+      const max = LIMITS[field]
+      input.setCustomValidity([...input.value].length > max ? `Enter no more than ${max} characters.` : '')
+    }
+  }
+
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     if (!token || sending) return
     const form = event.currentTarget
     const data = new FormData(form)
+    const name = String(data.get('name')).trim()
+    const message = String(data.get('message')).trim()
+    const tooLong = {
+      ...( [...name].length > LIMITS.name ? { name: 'too_long' } : {}),
+      ...( [...message].length > LIMITS.message ? { message: 'too_long' } : {}),
+    }
+    if (Object.keys(tooLong).length) {
+      setFields(tooLong)
+      setStatus(messages.invalid_fields)
+      return
+    }
     setSending(true)
     setStatus('')
     setFields({})
     const result = await sendInquiry({
-      name: String(data.get('name')).trim(),
+      name,
       email: String(data.get('email')).trim(),
-      message: String(data.get('message')).trim(),
+      message,
       token,
     })
     if (result.ok) {
@@ -63,10 +89,11 @@ export default function InquiryForm() {
           Name
           <input
             name="name"
+            aria-label="Name"
             autoComplete="name"
             required
-            maxLength={80}
             aria-invalid={!!fields.name}
+            onChange={(event) => edited('name', event.currentTarget)}
             className={inputStyle}
           />
           {fields.name && <span className="text-red">Enter a name up to 80 characters.</span>}
@@ -75,11 +102,13 @@ export default function InquiryForm() {
           Email
           <input
             name="email"
+            aria-label="Email"
             type="email"
             autoComplete="email"
             required
             maxLength={254}
             aria-invalid={!!fields.email}
+            onChange={(event) => edited('email', event.currentTarget)}
             className={inputStyle}
           />
           {fields.email && <span className="text-red">Enter a valid email address.</span>}
@@ -88,10 +117,11 @@ export default function InquiryForm() {
           Message
           <textarea
             name="message"
+            aria-label="Message"
             rows={6}
             required
-            maxLength={2000}
             aria-invalid={!!fields.message}
+            onChange={(event) => edited('message', event.currentTarget)}
             className={inputStyle}
           />
           {fields.message && (

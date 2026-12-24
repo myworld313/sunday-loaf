@@ -44,9 +44,10 @@ Deno.serve(async (req: Request): Promise<Response> => {
   if (originAllowed) {
     headers['Access-Control-Allow-Origin'] = origin
     headers['Access-Control-Allow-Methods'] = 'POST, OPTIONS'
-    // The headers supabase-js can send (see @supabase/supabase-js/cors).
+    // The standard headers supabase-js can send (see @supabase/supabase-js/cors),
+    // plus the function-region header used by configured regional invocations.
     headers['Access-Control-Allow-Headers'] =
-      'authorization, x-client-info, apikey, content-type, x-retry-count, traceparent, tracestate, baggage'
+      'authorization, x-client-info, apikey, content-type, x-retry-count, traceparent, tracestate, baggage, x-region'
   }
 
   const fail = (status: number, error: ErrorCode, fields?: FieldErrors) =>

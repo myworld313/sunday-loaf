@@ -1,20 +1,20 @@
 import { useEffect, useRef } from 'react'
 import { Link, NavLink, useLocation } from 'react-router'
+import { Button } from '@/components/ui/button'
 
-// All three links share these classes. The max-md line is the big phone menu text.
+// The name on the left, page links at the right edge, with a thin ink line under them.
+
+// The current page gets an ink line under its link.
 const linkStyles = `
-  block border-b-2 border-transparent pb-2 font-medium
-  max-md:w-fit max-md:pt-2 max-md:pb-1 max-md:font-display max-md:text-[39px]/[43px] max-md:font-semibold max-md:tracking-[-0.02em]
-  md:text-nav
-  lg:pb-1
-  hover:border-rule-inverse
-  aria-[current=page]:border-crust max-md:aria-[current=page]:mb-1.5 md:aria-[current=page]:font-bold
-  outline-offset-4 outline-crust focus-visible:outline-2
+  flex w-fit items-center border-transparent
+  max-md:min-h-16 short:min-h-11 max-md:border-b-6 max-md:text-menu-link max-md:font-semibold
+  md:min-h-11 md:border-b-4 md:pt-2 md:text-nav md:font-medium
+  hover:border-current/40
+  aria-[current=page]:border-ink
+  outline-offset-4 outline-current focus-visible:outline-2
 `
 
-// The phone and email links at the bottom of the phone menu.
-const contactLinkStyles =
-  'block w-fit pt-3 pb-2 underline-offset-4 hover:underline outline-offset-4 outline-crust focus-visible:outline-2'
+const labelStyles = 'text-menu-label font-extrabold uppercase'
 
 export default function Navbar() {
   const menu = useRef<HTMLDialogElement>(null)
@@ -35,14 +35,14 @@ export default function Navbar() {
     <Link
       to="/"
       onClick={closeMenu}
-      className="font-display text-wordmark-nav font-bold max-md:py-[7px] outline-offset-4 outline-crust focus-visible:outline-2"
+      className="max-md:py-0.5 font-body text-masthead font-extrabold whitespace-nowrap outline-offset-2 outline-current focus-visible:outline-2"
     >
       Sunday Loaf
     </Link>
   )
   const links = (
-    <nav aria-label="Main" className="max-md:py-12">
-      <ul className="flex flex-col gap-3.5 md:flex-row md:gap-9 md:pr-2 lg:gap-12">
+    <nav aria-label="Main" className="max-md:px-6 max-md:pt-menu-top">
+      <ul className="flex flex-col gap-2 short:gap-1 md:flex-row md:gap-6 lg:gap-8">
         <li>
           <NavLink to="/" onClick={closeMenu} className={linkStyles}>
             Home
@@ -61,75 +61,81 @@ export default function Navbar() {
       </ul>
     </nav>
   )
-  const buttonStyles = 'cursor-pointer p-3 outline-offset-4 outline-crust focus-visible:outline-2'
 
   return (
-    <header className="flex flex-wrap items-center justify-between gap-2 bg-ink py-2 pr-3 pl-6 text-crust md:h-18 md:px-10 lg:h-20 lg:px-20">
+    <header className="flex items-center justify-between border-b-2 border-ink bg-crust py-1.5 pr-3 pl-6 text-ink md:items-baseline-last md:pt-3.5 md:pr-6 md:pb-5 lg:px-8">
       {logo}
       <div className="hidden md:block">{links}</div>
-      <button
-        type="button"
+      <Button
+        variant="ghost"
+        size="icon"
         aria-label="Open menu"
         aria-haspopup="dialog"
         aria-controls="main-menu"
         onClick={() => menu.current?.showModal()}
-        className={`${buttonStyles} md:hidden`}
+        className="size-12 focus-visible:ring-red md:hidden"
       >
-        <svg viewBox="0 0 24 24" className="size-6 stroke-current stroke-2" aria-hidden="true">
+        <svg viewBox="0 0 24 24" className="size-6 stroke-current stroke-3" aria-hidden="true">
           <path d="M0 5H24M0 12H24M0 19H24" />
         </svg>
-      </button>
+      </Button>
 
       <dialog
         ref={menu}
         id="main-menu"
         aria-label="Main menu"
-        className="fixed inset-0 h-dvh max-h-none w-full max-w-none flex-col overflow-y-auto overscroll-contain bg-ink py-2 pr-3 pl-6 text-crust open:flex"
+        className="fixed inset-0 h-dvh max-h-none w-full max-w-none flex-col overflow-y-auto overscroll-contain bg-crust text-ink open:flex"
       >
-        <div className="flex items-center justify-between">
+        <div className="flex shrink-0 items-center justify-between border-b-2 border-ink py-1.5 pr-3 pl-6">
           {logo}
-          <button
-            type="button"
+          <Button
+            variant="ghost"
+            size="icon"
             aria-label="Close menu"
-            className={buttonStyles}
+            className="size-12 focus-visible:ring-red"
             onClick={closeMenu}
           >
-            <svg viewBox="0 0 24 24" className="size-6 stroke-current stroke-2" aria-hidden="true">
+            <svg viewBox="0 0 24 24" className="size-6 stroke-current stroke-3" aria-hidden="true">
               <path d="M3 3 21 21M21 3 3 21" />
             </svg>
-          </button>
+          </Button>
         </div>
         {links}
-        {/* Hours and Visit: phone menu only. mt-auto pushes it to the bottom. */}
-        <div className="mt-auto mr-3 border-t border-rule-inverse-subtle pt-6 pb-8 md:hidden">
-          <p className="text-label-section font-bold uppercase">Hours</p>
-          <dl className="mt-3 mb-6 space-y-1">
-            <div className="flex gap-3">
-              <dt>Tue – Fri</dt>
-              <dd>7 am – 2 pm</dd>
-            </div>
-            <div className="flex gap-3">
-              <dt>Sat – Sun</dt>
-              <dd>7 am – 1 pm</dd>
-            </div>
-            <div className="flex gap-3">
-              <dt>Mon</dt>
-              <dd>Closed</dd>
-            </div>
-          </dl>
 
-          <p className="text-label-section font-bold uppercase">Visit</p>
-          <address className="mt-3 space-y-1 not-italic">
-            <p>418 Flour Street</p>
-            <p>Tampa, FL 33602</p>
-            <a href="tel:+18135550142" className={contactLinkStyles}>
-              (813) 555-0142
-            </a>
-            <a href="mailto:hello@sundayloaf.com" className={contactLinkStyles}>
-              hello@sundayloaf.com
-            </a>
-          </address>
+        <div className="flex grow flex-col justify-evenly gap-12 px-6 pt-12 pb-9 text-xl font-medium short:gap-4 short:pt-4 short:pb-2">
+          <div>
+            <p className={`${labelStyles} mb-2`}>Hours</p>
+            <dl className="grid w-fit grid-cols-[auto_auto] gap-x-4">
+              <dt>Tue – Fri</dt>
+              <dd className="text-right font-semibold">7 am – 2 pm</dd>
+              <dt>Sat – Sun</dt>
+              <dd className="text-right font-semibold">7 am – 1 pm</dd>
+              <dt>Mon</dt>
+              <dd className="text-right font-semibold">Closed</dd>
+            </dl>
+          </div>
+
+          <div>
+            <p className={labelStyles}>Visit</p>
+            <address className="mt-2 not-italic">
+              <p>418 Flour Street</p>
+              <p>Tampa, FL 33602</p>
+            </address>
+          </div>
         </div>
+
+        <a
+          href="tel:+18135550142"
+          className="mx-6 mb-2 w-fit shrink-0 py-3 text-xl font-semibold short:mb-0 short:py-2 underline-offset-4 outline-current hover:underline focus-visible:outline-2"
+        >
+          (813) 555-0142
+        </a>
+        <a
+          href="mailto:hello@sundayloaf.com"
+          className="shrink-0 bg-ink px-6 py-4 text-nav text-crust font-medium short:py-3 underline-offset-4 hover:underline -outline-offset-4 outline-crust focus-visible:outline-2"
+        >
+          hello@sundayloaf.com
+        </a>
       </dialog>
     </header>
   )

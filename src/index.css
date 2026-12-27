@@ -1,1 +1,134 @@
 @import 'tailwindcss';
+@import '@fontsource-variable/fraunces/full.css';
+@import '@fontsource-variable/dm-sans';
+@import 'tw-animate-css'; /* open and close animations for shadcn/ui */
+@import 'shadcn/tailwind.css';
+
+/* shadcn/ui dark styles stay off unless a parent has the "dark" class */
+@custom-variant dark (&:is(.dark *));
+
+/* Short phones: tighter menu, so it fits without scrolling */
+@custom-variant short (@media (width < 48rem) and (height < 48rem));
+
+@theme {
+  /* Fonts */
+  --font-display: 'Fraunces Variable', Georgia, serif; /* headlines */
+  --font-display--font-variation-settings: 'SOFT' 0, 'WONK' 1; /* letter shapes from Figma */
+  --font-body: 'DM Sans Variable', Arial, sans-serif; /* everything else */
+  --default-font-family: var(--font-body); /* used unless a class says otherwise */
+
+  /* Colors */
+  --color-ink: #2d211e; /* text, borders, dark backgrounds */
+  --color-crust: #eeddc5; /* page background, text on dark */
+  --color-red: #843449; /* buttons, accents, errors */
+  --color-red-deep: #622438; /* button hover */
+  --color-umber: #65534b; /* quiet text */
+
+  /* Thin lines: on light, then on dark */
+  --color-rule: rgb(45 33 30 / 75%);
+  --color-rule-inverse: rgb(255 248 237 / 70%);
+  --color-rule-inverse-subtle: rgb(255 248 237 / 40%);
+
+  /* Navbar text: phone */
+  --text-nav: 16px;
+  --text-nav--line-height: 22px;
+
+  /* The name in the navbar: all sizes */
+  --text-masthead: 33px;
+  --text-masthead--line-height: 41px;
+  --text-masthead--letter-spacing: -0.03em;
+
+  /* Phone menu text */
+  --text-menu-link: clamp(34px, min(10.77vw, 6.2dvh), 42px); /* 42px at 390 wide; smaller on narrow or short phones */
+  --text-menu-link--line-height: 1.1;
+  --text-menu-link--letter-spacing: -0.02em;
+  --spacing-menu-top: clamp(1rem, 18dvh - 5.4rem, 3rem); /* space above Home: 48px, less on short phones */
+  --text-menu-label: 20px;
+  --text-menu-label--line-height: 24px;
+  --text-menu-label--letter-spacing: 0.1em;
+}
+
+/* Tablet */
+@media (width >= 48rem) {
+  :root {
+    --text-nav: 18px;
+    --text-nav--line-height: 24px;
+  }
+}
+
+/* Desktop */
+@media (width >= 64rem) {
+  :root {
+    --text-nav--line-height: 26px;
+  }
+}
+
+html:has(#main-menu[open]) {
+  overflow: hidden;
+}
+
+/* shadcn/ui: its color names, pointed at the Sunday Loaf colors above */
+:root {
+  --background: var(--color-crust);
+  --foreground: var(--color-ink);
+  --card: var(--color-crust);
+  --card-foreground: var(--color-ink);
+  --popover: var(--color-crust);
+  --popover-foreground: var(--color-ink);
+  --primary: var(--color-red);
+  --primary-foreground: var(--color-crust);
+  --secondary: var(--color-ink);
+  --secondary-foreground: var(--color-crust);
+  --muted: color-mix(in oklab, var(--color-ink) 8%, var(--color-crust));
+  --muted-foreground: var(--color-umber);
+  --accent: color-mix(in oklab, var(--color-ink) 8%, var(--color-crust));
+  --accent-foreground: var(--color-ink);
+  --destructive: var(--color-red);
+  --border: var(--color-rule);
+  --input: var(--color-rule);
+  --ring: var(--color-red);
+  --radius: 0.625rem;
+}
+
+@theme inline {
+  --font-sans: var(--font-body);
+  --font-heading: var(--font-display);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
+}

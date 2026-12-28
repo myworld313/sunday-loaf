@@ -20,9 +20,13 @@
   /* Colors */
   --color-ink: #2d211e; /* text, borders, dark backgrounds */
   --color-crust: #eeddc5; /* page background, text on dark */
-  --color-red: #843449; /* buttons, accents, errors */
+  --color-red: #843449; /* buttons, accents */
   --color-red-deep: #622438; /* button hover */
   --color-umber: #65534b; /* quiet text */
+  --color-error: #a31621; /* Figma color/error: error text, borders and icon */
+  --color-rust: #964414; /* Figma color/accent: buttons, links, small squares */
+  --color-rust-deep: #74330e; /* rust button hover */
+  --color-rust-light: #d6763c; /* small squares on dark */
 
   /* Thin lines: on light, then on dark */
   --color-rule: rgb(45 33 30 / 75%);
@@ -34,25 +38,58 @@
   --text-nav--line-height: 22px;
 
   /* The name in the navbar: all sizes */
-  --text-masthead: 33px;
+  --text-masthead: 26px;
   --text-masthead--line-height: 41px;
   --text-masthead--letter-spacing: -0.03em;
 
   /* Phone menu text */
-  --text-menu-link: clamp(34px, min(10.77vw, 6.2dvh), 42px); /* 42px at 390 wide; smaller on narrow or short phones */
+  --text-menu-link: clamp(29px, min(9.23vw, 5.3dvh), 36px); /* 36px at 390 wide; smaller on narrow or short phones */
   --text-menu-link--line-height: 1.1;
   --text-menu-link--letter-spacing: -0.02em;
   --spacing-menu-top: clamp(1rem, 18dvh - 5.4rem, 3rem); /* space above Home: 48px, less on short phones */
-  --text-menu-label: 20px;
+  --text-menu-label: 18px;
   --text-menu-label--line-height: 24px;
   --text-menu-label--letter-spacing: 0.1em;
+
+  /* Page text: phone */
+  --text-heading-section: 34px; /* "Contact Us", "Message us" */
+  --text-heading-section--line-height: 38px;
+  --text-heading-section--letter-spacing: -0.025em;
+  --text-subheading: 16px; /* bold lines under a heading */
+  --text-subheading--line-height: 24px;
+  --text-subheading--letter-spacing: 0em;
+  --text-body-xl: 16px; /* paragraphs */
+  --text-body-xl--line-height: 24px;
+  --text-detail: 16px; /* reply line */
+  --text-detail--line-height: 24px;
+  --text-heading-card: 20px; /* footer headings */
+  --text-heading-card--line-height: 24px;
+  --text-heading-card--letter-spacing: -0.015em;
+  --text-fine-print: 13px; /* privacy and copyright */
+  --text-fine-print--line-height: 18px;
+
+  /* The big name in the footer. It grows with the page: 60px at 390 wide, 145px at 768, 282px at 1440 */
+  --text-wordmark: calc(22.49cqw - 16.9px);
+  --text-wordmark--line-height: 1;
+  --text-wordmark--letter-spacing: -0.025em;
+  --tracking-wordmark-l: 0.015em; /* more room after the L */
+  --spacing-wordmark-left: -0.059em; /* evens out the space around the S and the f, so the letters look centered */
+  --spacing-wordmark-top: -0.1092em; /* moves the name up, so the space above the d and below the y is equal */
 }
 
 /* Tablet */
 @media (width >= 48rem) {
   :root {
-    --text-nav: 18px;
+    --text-nav: 16px;
     --text-nav--line-height: 24px;
+    --text-heading-section: 36px;
+    --text-heading-section--line-height: 41px;
+    --text-heading-section--letter-spacing: -0.02em;
+    --text-heading-card: 26px;
+    --text-heading-card--line-height: 32px;
+    --text-fine-print: 14px;
+    --text-fine-print--line-height: 22px;
+    --text-wordmark: calc(20.39cqw - 1.8px);
   }
 }
 
@@ -60,6 +97,48 @@
 @media (width >= 64rem) {
   :root {
     --text-nav--line-height: 26px;
+    --text-heading-section: clamp(40px, 20.3px + 1.924vw, 48px); /* 40px at 1024 wide, 48px from 1440 */
+    --text-heading-section--line-height: calc(60 / 55);
+    --text-subheading: 20px;
+    --text-subheading--line-height: 30px;
+    --text-body-xl: 18px;
+    --text-body-xl--line-height: 28px;
+    --text-detail: 18px;
+    --text-detail--line-height: 28px;
+    --text-heading-card: clamp(28px, 18.15px + 0.962vw, 32px); /* 28px at 1024 wide, 32px from 1440 */
+    --text-heading-card--line-height: calc(36 / 32);
+  }
+}
+
+/* Cuts the empty space above and below a heading, so gaps start at the letters */
+@utility trim-heading {
+  text-box: trim-both cap alphabetic;
+}
+
+/* A small rust square on the left, level with the first line of text */
+@utility square-marker {
+  @apply relative pl-3 md:pl-4;
+
+  &::before {
+    @apply absolute left-0 size-1.5 bg-rust md:size-2;
+    content: '';
+    top: 0.5lh;
+    translate: 0 -50%;
+  }
+}
+
+/* Half of a two-column row with a 24px gap: as wide as the Name box on desktop */
+@utility half-row {
+  width: calc(50% - --spacing(3));
+}
+
+/* Two rows of cream squares along the top edge of the footer */
+@utility checker-edge {
+  @apply absolute inset-x-0 top-0 h-5 md:h-6;
+  background: repeating-conic-gradient(transparent 0 25%, var(--color-crust) 0 50%) 0 0 / 1.25rem 1.25rem;
+
+  @variant md {
+    background-size: 1.5rem 1.5rem;
   }
 }
 
@@ -83,7 +162,7 @@ html:has(#main-menu[open]) {
   --muted-foreground: var(--color-umber);
   --accent: color-mix(in oklab, var(--color-ink) 8%, var(--color-crust));
   --accent-foreground: var(--color-ink);
-  --destructive: var(--color-red);
+  --destructive: var(--color-error);
   --border: var(--color-rule);
   --input: var(--color-rule);
   --ring: var(--color-red);
@@ -126,6 +205,10 @@ html:has(#main-menu[open]) {
   }
   body {
     @apply bg-background text-foreground;
+  }
+  /* Some headings get focus so screen readers read them. They aren't controls, so they need no outline. */
+  :is(h1, h2)[tabindex='-1'] {
+    outline: none;
   }
   button:not(:disabled),
   [role='button']:not(:disabled) {

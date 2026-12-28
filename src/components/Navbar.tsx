@@ -2,19 +2,25 @@ import { useEffect, useRef } from 'react'
 import { Link, NavLink, useLocation } from 'react-router'
 import { Button } from '@/components/ui/button'
 
-// The name on the left, page links at the right edge, with a thin ink line under them.
+// The name on the left, page links at the right edge, on a dark bar.
 
-// The current page gets an ink line under its link.
+// The current page gets a line under its link, in the same color as the text.
 const linkStyles = `
   flex w-fit items-center border-transparent
-  max-md:min-h-16 short:min-h-11 max-md:border-b-6 max-md:text-menu-link max-md:font-semibold
-  md:min-h-11 md:border-b-4 md:pt-2 md:text-nav md:font-medium
+  max-md:-mt-0.75 max-md:mb-0.75 max-md:min-h-16 short:min-h-11 max-md:border-b-3 max-md:pt-0.75 max-md:text-menu-link max-md:font-semibold
+  md:-mt-0.5 md:mb-0.5 md:min-h-11 md:border-b-2 md:pt-2.5 md:text-nav md:font-medium
   hover:border-current/40
-  aria-[current=page]:border-ink
+  aria-[current=page]:border-current
   outline-offset-4 outline-current focus-visible:outline-2
 `
 
 const labelStyles = 'text-menu-label font-extrabold uppercase'
+
+// The menu and close buttons: cream on the dark bar.
+const iconButtonStyles = `
+  size-12 hover:bg-crust/15 hover:text-crust
+  focus-visible:border-crust focus-visible:ring-crust
+`
 
 export default function Navbar() {
   const menu = useRef<HTMLDialogElement>(null)
@@ -63,7 +69,7 @@ export default function Navbar() {
   )
 
   return (
-    <header className="flex items-center justify-between border-b-2 border-ink bg-crust py-1.5 pr-3 pl-6 text-ink md:items-baseline-last md:pt-3.5 md:pr-6 md:pb-5 lg:px-8">
+    <header className="flex items-center justify-between border-b-2 border-ink bg-ink py-1.5 pr-3 pl-6 text-crust md:items-baseline-last md:pt-3.5 md:pr-6 md:pb-5.5">
       {logo}
       <div className="hidden md:block">{links}</div>
       <Button
@@ -73,7 +79,7 @@ export default function Navbar() {
         aria-haspopup="dialog"
         aria-controls="main-menu"
         onClick={() => menu.current?.showModal()}
-        className="size-12 focus-visible:ring-red md:hidden"
+        className={`${iconButtonStyles} md:hidden`}
       >
         <svg viewBox="0 0 24 24" className="size-6 stroke-current stroke-3" aria-hidden="true">
           <path d="M0 5H24M0 12H24M0 19H24" />
@@ -86,13 +92,13 @@ export default function Navbar() {
         aria-label="Main menu"
         className="fixed inset-0 h-dvh max-h-none w-full max-w-none flex-col overflow-y-auto overscroll-contain bg-crust text-ink open:flex"
       >
-        <div className="flex shrink-0 items-center justify-between border-b-2 border-ink py-1.5 pr-3 pl-6">
+        <div className="flex shrink-0 items-center justify-between border-b-2 border-ink bg-ink py-1.5 pr-3 pl-6 text-crust">
           {logo}
           <Button
             variant="ghost"
             size="icon"
             aria-label="Close menu"
-            className="size-12 focus-visible:ring-red"
+            className={iconButtonStyles}
             onClick={closeMenu}
           >
             <svg viewBox="0 0 24 24" className="size-6 stroke-current stroke-3" aria-hidden="true">
@@ -102,7 +108,7 @@ export default function Navbar() {
         </div>
         {links}
 
-        <div className="flex grow flex-col justify-evenly gap-12 px-6 pt-12 pb-9 text-xl font-medium short:gap-4 short:pt-4 short:pb-2">
+        <div className="flex grow flex-col justify-evenly gap-12 px-6 pt-12 pb-9 text-lg font-medium short:gap-4 short:pt-4 short:pb-2">
           <div>
             <p className={`${labelStyles} mb-2`}>Hours</p>
             <dl className="grid w-fit grid-cols-[auto_auto] gap-x-4">
@@ -126,7 +132,7 @@ export default function Navbar() {
 
         <a
           href="tel:+18135550142"
-          className="mx-6 mb-2 w-fit shrink-0 py-3 text-xl font-semibold short:mb-0 short:py-2 underline-offset-4 outline-current hover:underline focus-visible:outline-2"
+          className="mx-6 mb-2 w-fit shrink-0 py-3 text-lg font-semibold short:mb-0 short:py-2 underline-offset-4 outline-current hover:underline focus-visible:outline-2"
         >
           (813) 555-0142
         </a>

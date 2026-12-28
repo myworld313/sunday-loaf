@@ -1,1 +1,6 @@
 project_id = "sunday-loaf"
+
+# Visitors aren't signed in, so there is no user token for Supabase to check.
+# The function does its own checks: allowed site, fields, then the spam check.
+[functions.send-inquiry]
+verify_jwt = false

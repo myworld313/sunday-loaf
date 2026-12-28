@@ -23,10 +23,16 @@ declare global {
 let loading: Promise<void> | undefined
 
 function loadScript(): Promise<void> {
+  if (window.turnstile) return Promise.resolve()
+  if (loading) return loading
+
   loading ??= new Promise((resolve, reject) => {
     const script = document.createElement('script')
     script.src = SCRIPT_URL
-    script.onload = () => resolve()
+    script.onload = () => {
+      loading = undefined
+      resolve()
+    }
     script.onerror = () => {
       // Forget this try, so the next visit to the page can try again.
       script.remove()

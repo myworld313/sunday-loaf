@@ -79,7 +79,8 @@ where not (
 );
 ```
 
-The first migration stops with an actionable error if it finds a conflicting row. Resolve each row according to the project's chosen data policy, then rerun `supabase db push`; this procedure does not prescribe deleting or rewriting rows. The constraint is then added `NOT VALID` and validated by the following migration in a separate transaction. `NOT VALID` avoids making the deployment's constraint scan block live writes for the full table scan; validation uses PostgreSQL's lower-blocking validation phase, while subsequent writes remain checked against the constraint. The send-inquiry save path has an eight-second timeout, so deployment operators should monitor and test validation duration for the actual table size and abort or schedule the deploy if live writes cannot safely complete. The SQL migrations are applied automatically; do not edit an older migration. After the function has been deployed and tested, ensure the public-insert removal migration in `supabase/migrations/` has been applied; do not remove public insert access before the function is deployed.
+The migration stops with an actionable error if it finds a conflicting row. Resolve each row according to the project's chosen data policy, then rerun `supabase db push`; this procedure does not prescribe deleting or rewriting rows. The SQL migration is applied automatically; do not edit an older migration. After the function has been deployed and tested, ensure the public-insert removal migration in `supabase/migrations/` has been applied; do not remove public insert access before the function is deployed.
+
 ## Checks
 
 ```bash

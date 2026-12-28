@@ -96,13 +96,20 @@ it('starts a fresh load on retry even if the first script never responds', async
   retry.remove()
 })
 
-it('fails after 10 seconds, but recovers if the script arrives late', async () => {
-  showSpamCheck(box, onChange)
+it('fails after 10 seconds, and a remount reuses an API that arrived late', async () => {
+  const first = showSpamCheck(box, onChange)
   await vi.advanceTimersByTimeAsync(10_000)
   expect(onChange).toHaveBeenLastCalledWith({ status: 'failed' })
-  await scriptArrives()
+  first.remove()
+  window.turnstile = turnstile
+
+  const remounted = showSpamCheck(box, onChange)
+  await settle()
+  expect(scripts()).toHaveLength(1)
+  expect(turnstile.render).toHaveBeenCalledTimes(1)
   options().callback('late-token')
   expect(onChange).toHaveBeenLastCalledWith({ status: 'ready', token: 'late-token' })
+  remounted.remove()
 })
 
 it('fails when the script loads but shows nothing', async () => {

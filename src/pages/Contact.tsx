@@ -146,8 +146,16 @@ function ContactForm() {
   // Waits a moment, so the old words clear first. Without that, screen readers
   // may skip a message that is the same as the last one.
   const announceTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
-  function announceSoon(text: string) {
-    announceTimer.current = setTimeout(() => announce(text), 100);
+  const pendingErrorField = useRef<Field | undefined>(undefined);
+  const announcedErrorField = useRef<Field | undefined>(undefined);
+  function announceSoon(text: string, field?: Field) {
+    pendingErrorField.current = field;
+    announcedErrorField.current = undefined;
+    announceTimer.current = setTimeout(() => {
+      announce(text);
+      pendingErrorField.current = undefined;
+      announcedErrorField.current = field;
+    }, 100);
   }
 
   function showNotice(name: keyof typeof NOTICES) {
@@ -163,7 +171,7 @@ function ContactForm() {
     const box = document.getElementById(firstBad);
     if (box === document.activeElement) {
       // Focus won't move, so nothing would be read out. Announce the error instead.
-      announceSoon(errorText(firstBad, newErrors[firstBad]));
+      announceSoon(errorText(firstBad, newErrors[firstBad]), firstBad);
     }
     box?.focus();
   }
@@ -179,6 +187,15 @@ function ContactForm() {
     if (errors[field]) {
       const newError = checkFields(readValues(event.currentTarget))[field];
       setErrors({ ...errors, [field]: newError });
+      if (
+        !newError &&
+        (pendingErrorField.current === field || announcedErrorField.current === field)
+      ) {
+        clearTimeout(announceTimer.current);
+        pendingErrorField.current = undefined;
+        announcedErrorField.current = undefined;
+        announce("");
+      }
     }
   }
 
@@ -186,6 +203,8 @@ function ContactForm() {
     event.preventDefault();
     if (sending) return;
     clearTimeout(announceTimer.current); // an older message must not arrive late
+    pendingErrorField.current = undefined;
+    announcedErrorField.current = undefined;
     setNotice(null);
     setSentTo("");
     announce("");

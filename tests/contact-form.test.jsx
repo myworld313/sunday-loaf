@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
-import { cleanup, render, screen, waitFor } from '@testing-library/react'
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import Contact from '../src/pages/Contact'
 import { sendInquiry } from '../src/lib/sendInquiry'
@@ -181,4 +181,30 @@ it('shows only the error notice, and keeps the text, when a second send fails', 
   await screen.findByText('Your message didn’t send')
   expect(screen.queryByText('Message sent')).toBeNull()
   expect(screen.getByLabelText('Message').value).toBe('Two loaves')
+})
+
+it('cancels a pending error when the focused field is corrected after Enter', () => {
+  vi.useFakeTimers()
+  try {
+    render(<Contact />)
+    const name = screen.getByLabelText('Name')
+    name.focus()
+    // Enter submits the form while focus stays on the input.
+    fireEvent.submit(name.form)
+    expect(name.getAttribute('aria-invalid')).toBe('true')
+    fireEvent.change(name, { target: { value: 'Sam' } })
+    act(() => { vi.advanceTimersByTime(150) })
+    expect(screen.getByRole('status').textContent).toBe('')
+  } finally {
+    vi.useRealTimers()
+  }
+})
+
+it('starts a fresh spam check after a definite save failure', async () => {
+  const user = userEvent.setup()
+  render(<Contact />)
+  await fillIn(user)
+  sendInquiry.mockResolvedValueOnce({ status: 'save_failed' })
+  await user.click(screen.getByRole('button', { name: 'Send message' }))
+  await waitFor(() => expect(showSpamCheck).toHaveBeenCalledTimes(2))
 })

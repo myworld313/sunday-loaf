@@ -7,6 +7,7 @@ export type SendResult =
   | { status: 'sent' }
   | { status: 'invalid_fields'; fields: FieldErrors }
   | { status: 'spam_check_failed' }
+  | { status: 'save_failed' } // the server declined to save
   | { status: 'failed' } // the server said no
   | { status: 'unconfirmed' } // no clear answer, so it may or may not have been saved
 
@@ -67,6 +68,7 @@ function readReply(reply: ServerReply | null | undefined): SendResult {
     return { status: 'invalid_fields', fields: reply.fields }
   }
   if (reply.error === 'save_unconfirmed') return { status: 'unconfirmed' }
+  if (reply.error === 'save_failed') return { status: 'save_failed' }
   if (reply.error === 'spam_check_failed') return { status: 'spam_check_failed' }
   return { status: 'failed' }
 }

@@ -45,7 +45,7 @@ it.each([
   [403, 'spam_check_failed', { status: 'spam_check_failed' }],
   [503, 'spam_check_unavailable', { status: 'failed' }],
   [504, 'save_unconfirmed', { status: 'unconfirmed' }],
-  [500, 'save_failed', { status: 'failed' }],
+  [500, 'save_failed', { status: 'save_failed' }],
   [500, 'not_configured', { status: 'failed' }],
 ])('reads the reply behind a %i %s', async (status, error, expected) => {
   const fields = error === 'invalid_fields' ? { email: 'invalid' } : undefined

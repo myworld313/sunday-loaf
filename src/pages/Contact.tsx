@@ -219,8 +219,10 @@ function ContactForm() {
       announce("");
       return showErrors(result.fields);
     }
+    // Cloudflare consumes a Turnstile response during verification. After a
+    // definite save failure, mount a fresh check so a retry can reach storage.
     restartSpamCheck();
-    showNotice(result.status);
+    showNotice(result.status === "save_failed" ? "failed" : result.status);
   }
 
   // What each box needs to show its error

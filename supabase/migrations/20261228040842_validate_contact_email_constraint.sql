@@ -1,0 +1,2 @@
+ALTER TABLE public.contact_messages
+VALIDATE CONSTRAINT contact_messages_email_check;

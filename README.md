@@ -52,6 +52,34 @@ The `send-inquiry` function needs two settings of its own, saved as secrets in S
 - `TURNSTILE_SECRET_KEY`
 - `INQUIRY_ALLOWED_ORIGINS`: the site addresses that may use the form, such as `http://localhost:5173`
 
+### Connect and deploy Supabase
+
+Install the [Supabase CLI](https://supabase.com/docs/guides/local-development/cli/getting-started), sign in, and use the project dashboard or `supabase projects list` to find the project reference for the project you created.
+
+From the project root:
+
+```bash
+supabase login
+supabase link --project-ref <project-reference>
+supabase db push
+supabase secrets set \
+  TURNSTILE_SECRET_KEY=<turnstile-secret-key> \
+  INQUIRY_ALLOWED_ORIGINS=http://localhost:5173
+supabase functions deploy send-inquiry --no-verify-jwt
+```
+
+`supabase db push` applies the repository migrations to the linked project. Before the email-constraint migration runs, inspect existing rows whose addresses do not meet the new rule:
+
+```sql
+select id, email
+from public.contact_messages
+where not (
+  email ~ '^[^@\s.]+(?:\.[^@\s.]+)*@[^@\s.]+(?:\.[^@\s.]+)+$'
+  and char_length(email) <= 254
+);
+```
+
+The first migration stops with an actionable error if it finds a conflicting row. Resolve each row according to the project's chosen data policy, then rerun `supabase db push`; this procedure does not prescribe deleting or rewriting rows. The constraint is then added `NOT VALID` and validated by the following migration in a separate transaction. `NOT VALID` avoids making the deployment's constraint scan block live writes for the full table scan; validation uses PostgreSQL's lower-blocking validation phase, while subsequent writes remain checked against the constraint. The send-inquiry save path has an eight-second timeout, so deployment operators should monitor and test validation duration for the actual table size and abort or schedule the deploy if live writes cannot safely complete. The SQL migrations are applied automatically; do not edit an older migration. After the function has been deployed and tested, ensure the public-insert removal migration in `supabase/migrations/` has been applied; do not remove public insert access before the function is deployed.
 ## Checks
 
 ```bash

@@ -62,6 +62,15 @@ it('announces the error when Enter is pressed in a box that is already focused',
   await waitFor(() => expect(screen.getByRole('status').textContent).toBe('Enter your name'))
 })
 
+it('does not announce a pending field error after that field is corrected', async () => {
+  const user = userEvent.setup()
+  render(<Contact />)
+  await user.click(screen.getByRole('button', { name: 'Send message' }))
+  await user.type(screen.getByLabelText('Name'), 'Sam')
+  await new Promise((done) => setTimeout(done, 150))
+  expect(screen.getByRole('status').textContent).not.toBe('Enter your name')
+})
+
 async function fillIn(user) {
   // user-event doesn't notice when the page empties the form, so clear it here too
   for (const label of ['Name', 'Email address', 'Message']) {

@@ -9,6 +9,7 @@ let media
 beforeEach(() => {
   media = new EventTarget()
   vi.stubGlobal('matchMedia', () => media)
+  vi.stubGlobal('scrollTo', vi.fn()) // jsdom can't scroll
   // jsdom versions without native modal support still exercise the dialog calls.
   HTMLDialogElement.prototype.showModal ??= function () {
     this.open = true
@@ -50,4 +51,20 @@ it('closes the mobile menu on navigation and at the desktop breakpoint', async (
   expect(dialog.open).toBe(true)
   media.dispatchEvent(new Event('change'))
   expect(dialog.open).toBe(false)
+})
+
+it('keeps the footer on the page after using one of its links', async () => {
+  const user = visit('/missing')
+  const footer = screen.getByRole('contentinfo')
+  await user.click(within(footer).getByRole('link', { name: 'About' }))
+  screen.getByRole('heading', { name: 'About' })
+  screen.getByRole('contentinfo')
+})
+
+it('starts at the top and focuses the heading when a link opens a page', async () => {
+  const user = visit('/')
+  expect(window.scrollTo).not.toHaveBeenCalled()
+  await user.click(within(screen.getByRole('contentinfo')).getByText('About'))
+  expect(window.scrollTo).toHaveBeenCalledWith(0, 0)
+  expect(document.activeElement).toBe(screen.getByRole('heading', { name: 'About' }))
 })

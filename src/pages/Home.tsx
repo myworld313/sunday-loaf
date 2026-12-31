@@ -253,83 +253,85 @@ export default function Home() {
         </ul>
       </section>
 
-      <section className="grid px-6 py-14 md:grid-cols-2 md:grid-rows-[auto_1fr] md:gap-x-6 lg:gap-x-10">
-        <h2 className="font-display text-heading-section font-semibold md:mt-0.5 md:trim-heading lg:mt-1">
-          Shaped by hand
-        </h2>
+      {/* Equal rows keep both photos as tall as the longer text column. */}
+      <div className="py-14 md:grid md:auto-rows-fr md:gap-14">
+        <section className="grid px-6 max-md:pb-14 md:grid-cols-2 md:grid-rows-[auto_1fr] md:gap-x-6 lg:gap-x-10">
+          <h2 className="font-display text-heading-section font-semibold md:mt-0.5 md:trim-heading lg:mt-1">
+            Shaped by hand
+          </h2>
 
-        {/* On tablet and desktop, these spread out evenly down to the bottom of the photo */}
-        <div className="mt-6 flex flex-col gap-4 md:justify-between md:gap-10 lg:mt-8">
-          <p
-            className={`${markerStyles} mb-4 text-subheading font-semibold md:mb-0`}
-          >
-            Slow-fermented bread, shaped <br className="lg:hidden" />
-            and baked by hand in our <br className="lg:hidden" />
-            Tampa kitchen every&nbsp;morning.
-          </p>
-          <p className={`${markerStyles} text-body-xl`}>
-            We don’t rush our dough. Every loaf gets a long, slow rise, then
-            goes from the oven to the counter that same morning, with a
-            crackling crust and a soft, chewy middle.
-          </p>
-          <p className={`${markerStyles} text-body-xl`}>
-            The ingredient list is short: flour, water, salt and our own
-            starter. The rest is time, and that’s where the flavor comes from.
-          </p>
-          <p className={`${markerStyles} text-body-xl`}>
-            Nothing sits on the shelf overnight, so what you take home is always
-            fresh. When a loaf sells out, we bake more the next day.
-          </p>
-          <Link
-            to="/about"
-            className="mt-4 self-start text-detail font-semibold text-rust underline hover:decoration-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink focus-visible:outline-solid md:mt-0"
-          >
-            Read our story
-          </Link>
-        </div>
+          {/* On tablet and desktop, these spread out evenly down to the bottom of the photo */}
+          <div className="mt-6 flex flex-col gap-4 md:justify-between md:gap-10 lg:mt-8">
+            <p
+              className={`${markerStyles} mb-4 text-subheading font-semibold md:mb-0`}
+            >
+              Slow-fermented bread, shaped <br className="lg:hidden" />
+              and baked by hand in our <br className="lg:hidden" />
+              Tampa kitchen every&nbsp;morning.
+            </p>
+            <p className={`${markerStyles} text-body-xl`}>
+              We don’t rush our dough. Every loaf gets a long, slow rise, then
+              goes from the oven to the counter that same morning, with a
+              crackling crust and a soft, chewy middle.
+            </p>
+            <p className={`${markerStyles} text-body-xl`}>
+              The ingredient list is short: flour, water, salt and our own
+              starter. The rest is time, and that’s where the flavor comes from.
+            </p>
+            <p className={`${markerStyles} text-body-xl`}>
+              Nothing sits on the shelf overnight, so what you take home is always
+              fresh. When a loaf sells out, we bake more the next day.
+            </p>
+            <Link
+              to="/about"
+              className="mt-4 self-start text-detail font-semibold text-rust underline hover:decoration-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink focus-visible:outline-solid md:mt-0"
+            >
+              Read our story
+            </Link>
+          </div>
 
-        {/* On tablet and desktop, the photo gets taller if the text needs more room */}
-        <div className="relative mt-8 aspect-342/326 stepped-corner corner-br md:col-2 md:row-span-full md:mt-0 md:aspect-auto md:min-h-142.25 lg:min-h-132">
-          {/* Placeholder: a real photo goes here later */}
-          <div aria-hidden="true" className="absolute size-full bg-umber" />
-        </div>
-      </section>
+          {/* On tablet and desktop, the photo gets taller if the text needs more room */}
+          <div className="relative mt-8 aspect-342/326 stepped-corner corner-br md:col-2 md:row-span-full md:mt-0 md:aspect-auto md:min-h-142.25 lg:min-h-132">
+            {/* Placeholder: a real photo goes here later */}
+            <div aria-hidden="true" className="absolute size-full bg-umber" />
+          </div>
+        </section>
 
-      {/* No space at the top: the section above already leaves 56 */}
-      <section className="grid px-6 pb-14 md:grid-cols-2 md:grid-rows-[auto_1fr] md:gap-x-6 lg:gap-x-10">
-        <h2 className="font-display text-heading-section font-semibold md:col-2 md:mt-0.5 md:trim-heading lg:mt-1">
-          Come by early
-        </h2>
+        <section className="grid px-6 md:grid-cols-2 md:grid-rows-[auto_1fr] md:gap-x-6 lg:gap-x-10">
+          <h2 className="font-display text-heading-section font-semibold md:col-2 md:mt-0.5 md:trim-heading lg:mt-1">
+            Come by early
+          </h2>
 
-        <div className="mt-6 flex flex-col gap-4 md:col-2 md:justify-between md:gap-10 lg:mt-8">
-          <p
-            className={`${markerStyles} mb-4 text-subheading font-semibold md:mb-0`}
-          >
-            The best time to visit is early, when the bread is still warm and
-            there’s plenty to choose&nbsp;from.
-          </p>
-          <p className={`${markerStyles} text-body-xl`}>
-            We light the oven long before sunrise, so the shelves are full by
-            the time the doors open. Ask what just came out and we’ll point you
-            to&nbsp;it.
-          </p>
-          <p className={`${markerStyles} text-body-xl`}>
-            The oven goes on at 4&nbsp;am, the first loaves come out at
-            5&nbsp;am and the doors open at 7&nbsp;am, Tuesday to&nbsp;Sunday.
-          </p>
-          <p className={`${markerStyles} text-body-xl`}>
-            You’ll find us at 418 Flour Street in Tampa. We close at 2&nbsp;pm
-            Tuesday to Friday and 1&nbsp;pm on weekends, so mornings
-            are&nbsp;best.
-          </p>
-        </div>
+          <div className="mt-6 flex flex-col gap-4 md:col-2 md:justify-between md:gap-10 lg:mt-8">
+            <p
+              className={`${markerStyles} mb-4 text-subheading font-semibold md:mb-0`}
+            >
+              The best time to visit is early, when the bread is still warm and
+              there’s plenty to choose&nbsp;from.
+            </p>
+            <p className={`${markerStyles} text-body-xl`}>
+              We light the oven long before sunrise, so the shelves are full by
+              the time the doors open. Ask what just came out and we’ll point you
+              to&nbsp;it.
+            </p>
+            <p className={`${markerStyles} text-body-xl`}>
+              The oven goes on at 4&nbsp;am, the first loaves come out at
+              5&nbsp;am and the doors open at 7&nbsp;am, Tuesday to&nbsp;Sunday.
+            </p>
+            <p className={`${markerStyles} text-body-xl`}>
+              You’ll find us at 418 Flour Street in Tampa. We close at 2&nbsp;pm
+              Tuesday to Friday and 1&nbsp;pm on weekends, so mornings
+              are&nbsp;best.
+            </p>
+          </div>
 
-        {/* Under the text on phone, on the left from tablet up */}
-        <div className="relative mt-8 aspect-342/326 stepped-corner corner-tl md:col-1 md:row-span-full md:mt-0 md:aspect-auto md:min-h-142.25 lg:min-h-132">
-          {/* Placeholder: a real photo goes here later */}
-          <div aria-hidden="true" className="absolute size-full bg-umber" />
-        </div>
-      </section>
+          {/* Under the text on phone, on the left from tablet up */}
+          <div className="relative mt-8 aspect-342/326 stepped-corner corner-tl md:col-1 md:row-span-full md:mt-0 md:aspect-auto md:min-h-142.25 lg:min-h-132">
+            {/* Placeholder: a real photo goes here later */}
+            <div aria-hidden="true" className="absolute size-full bg-umber" />
+          </div>
+        </section>
+      </div>
 
       <section className="bg-ink px-6 py-14 text-crust">
         <h2 className="font-display text-heading-section font-semibold md:trim-heading">

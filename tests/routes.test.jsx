@@ -36,7 +36,7 @@ it('recovers from an unknown URL', async () => {
   const user = visit('/missing')
   screen.getByRole('heading', { name: /404/ })
   await user.click(screen.getByText('Back to Sunday Loaf'))
-  screen.getByRole('heading', { name: 'Sunday Loaf' })
+  screen.getByRole('heading', { level: 1, name: 'Freshly baked goods every day' })
 })
 
 it('closes the mobile menu on navigation and at the desktop breakpoint', async () => {
@@ -67,4 +67,17 @@ it('starts at the top and focuses the heading when a link opens a page', async (
   await user.click(within(screen.getByRole('contentinfo')).getByText('About'))
   expect(window.scrollTo).toHaveBeenCalledWith(0, 0)
   expect(document.activeElement).toBe(screen.getByRole('heading', { name: 'About' }))
+})
+
+it('opens and closes each common question on its own', async () => {
+  const user = visit('/')
+  const first = screen.getByRole('button', { name: 'What if I have a food allergy?' })
+  const second = screen.getByRole('button', { name: 'What if my favorite has sold out?' })
+  expect(first.getAttribute('aria-expanded')).toBe('true')
+  expect(second.getAttribute('aria-expanded')).toBe('false')
+  await user.click(second)
+  expect(second.getAttribute('aria-expanded')).toBe('true')
+  expect(first.getAttribute('aria-expanded')).toBe('true')
+  await user.click(second)
+  expect(second.getAttribute('aria-expanded')).toBe('false')
 })

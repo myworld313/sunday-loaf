@@ -55,6 +55,21 @@
   --text-heading-section: 34px; /* "Contact Us", "Message us" */
   --text-heading-section--line-height: 38px;
   --text-heading-section--letter-spacing: -0.025em;
+  --text-home-line-1: min(18.15vw - 15.7px, 55px); /* "Freshly baked": 55px from 390 wide, smaller on narrow phones */
+  --text-home-line-1--line-height: calc(57 / 55);
+  --text-home-line-1--letter-spacing: -0.025em;
+  --text-home-line-2: min(15.72vw - 13.3px, 48px); /* "goods every day": 48px from 390 wide */
+  --text-home-line-2--line-height: calc(50 / 48);
+  --text-home-line-2--letter-spacing: -0.025em;
+  --text-heading-opening: min(8.58vw + 0.6px, 34px); /* "Worth getting up for": 34px from 390 wide */
+  --text-heading-opening--line-height: calc(38 / 34);
+  --text-heading-opening--letter-spacing: -0.02em;
+  --text-home-section: min(9.7vw, 34px); /* Home section headings, like "Our daily bread": smaller only on very narrow phones */
+  --text-home-section--line-height: calc(38 / 34);
+  --text-home-section--letter-spacing: -0.025em;
+  --text-bread-name: 20px;
+  --text-bread-name--line-height: 24px;
+  --text-bread-name--letter-spacing: -0.015em;
   --text-subheading: 16px; /* bold lines under a heading */
   --text-subheading--line-height: 24px;
   --text-subheading--letter-spacing: 0em;
@@ -75,6 +90,9 @@
   --tracking-wordmark-l: 0.015em; /* more room after the L */
   --spacing-wordmark-left: -0.059em; /* evens out the space around the S and the f, so the letters look centered */
   --spacing-wordmark-top: -0.1092em; /* moves the name up, so the space above the d and below the y is equal */
+
+  /* Desktop hero: fills the screen under the 82px navbar. On tall, narrow screens it stops at 75vw, so the photo isn't a thin strip */
+  --spacing-hero: min(100dvh - 82px, 75vw);
 }
 
 /* Tablet */
@@ -85,6 +103,17 @@
     --text-heading-section: 36px;
     --text-heading-section--line-height: 41px;
     --text-heading-section--letter-spacing: -0.02em;
+    --text-home-line-1: 80px;
+    --text-home-line-1--line-height: calc(84 / 80);
+    --text-home-line-2: 69px;
+    --text-home-line-2--line-height: calc(74 / 69);
+    --text-heading-opening: 36px;
+    --text-heading-opening--line-height: 44px;
+    --text-heading-opening--letter-spacing: -0.015em;
+    --text-home-section: 80px;
+    --text-home-section--line-height: 84px;
+    --text-bread-name: 26px;
+    --text-bread-name--line-height: 32px;
     --text-heading-card: 26px;
     --text-heading-card--line-height: 32px;
     --text-fine-print: 14px;
@@ -99,6 +128,12 @@
     --text-nav--line-height: 26px;
     --text-heading-section: clamp(40px, 20.3px + 1.924vw, 48px); /* 40px at 1024 wide, 48px from 1440 */
     --text-heading-section--line-height: calc(60 / 55);
+    --text-home-line-1: min(10.82vw - 30.8px, 125px); /* fills its half: 80px at 1024 wide, 125px from 1440 */
+    --text-home-line-1--line-height: calc(114 / 125);
+    --text-home-line-2: min(10.1vw - 34.4px, 111px); /* 69px at 1024 wide, 111px from 1440 */
+    --text-home-line-2--line-height: calc(102 / 111);
+    --text-bread-name: min(0.97vw + 22.1px, 36px); /* 32px at 1024 wide, 36px from 1440 */
+    --text-bread-name--line-height: calc(41 / 36);
     --text-subheading: 20px;
     --text-subheading--line-height: 30px;
     --text-body-xl: 18px;
@@ -125,6 +160,50 @@
     top: 0.5lh;
     translate: 0 -50%;
   }
+}
+
+/* A centered heading with a rust square on each side */
+@utility side-squares {
+  @apply flex items-center justify-center gap-4 lg:gap-6;
+
+  &::before,
+  &::after {
+    @apply size-2 bg-rust md:size-3 lg:size-4;
+    content: '';
+  }
+}
+
+/* A photo with a corner cut in three steps and a rust square in the cut. Goes on the box around the photo.
+   The cut is top right. Add corner-tl or corner-br to move it. */
+@utility stepped-corner {
+  --step: --spacing(6);
+  background: linear-gradient(var(--color-rust) 0 0) var(--cut, right 0 top) var(--step) / var(--step) var(--step) no-repeat;
+
+  @variant md {
+    --step: --spacing(8);
+  }
+  @variant lg {
+    --step: --spacing(12);
+  }
+
+  /* Four overlapping boxes, each one step wider and shorter. The photo shows only inside them. */
+  & > * {
+    --box: linear-gradient(#000 0 0) var(--keep, left bottom);
+    mask:
+      var(--box) / calc(100% - 3 * var(--step)) 100%,
+      var(--box) / calc(100% - 2 * var(--step)) calc(100% - var(--step)),
+      var(--box) / calc(100% - var(--step)) calc(100% - 2 * var(--step)),
+      var(--box) / 100% calc(100% - 3 * var(--step));
+    mask-repeat: no-repeat;
+  }
+}
+@utility corner-tl {
+  --cut: left 0 top;
+  --keep: right bottom;
+}
+@utility corner-br {
+  --cut: right 0 bottom;
+  --keep: left top;
 }
 
 /* Half of a two-column row with a 24px gap: as wide as the Name box on desktop */

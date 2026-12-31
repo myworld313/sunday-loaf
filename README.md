@@ -2,7 +2,7 @@
 
 A bakery website designed in Figma and built with React and TypeScript. It's a practice and portfolio project, not a real bakery.
 
-**Status:** in progress, and not online yet. The navbar, the phone menu, the footer, the Contact Us page and the "Page not found" page are built. Home and About are headings only for now, and the Privacy page isn't built yet.
+**Status:** in progress, and not online yet. The navbar, the phone menu, the footer, the Contact Us page and the "Page not found" page are built. Home is built, with placeholder photos in three sections. About is a heading only for now, and the Privacy page isn't built yet.
 
 The contact form is set up for local testing with test keys. A real test message was saved on 2026-12-27. The form isn't ready for the public yet.
 
@@ -99,11 +99,12 @@ These checks also run on every pull request into `main`, along with a code secur
 - `src/components`: shared pieces, the navbar and the footer
 - `src/components/ui`: small building blocks from shadcn/ui
 - `src/lib`: helper code, such as sending the form and the spam check
-- `src/assets`: icons
+- `src/assets`: images and icons
 - `tests`: automated tests
 - `supabase`: database settings, migrations and the `send-inquiry` function
 
 ## Next
 
-- Build the Home, About and Privacy pages from the Figma design
+- Build the About and Privacy pages from the Figma design
+- Add photos to the bread section, "Shaped by hand" and "Come by early"
 - Put the site online
